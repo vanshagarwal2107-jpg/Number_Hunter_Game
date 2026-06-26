@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Number Hunter</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dark">
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>🎯 Number Hunter</h1>
+
+        <div class="header-buttons">
+
+            <button id="rulesBtn" class="top-btn">
+                📜 Rules
+            </button>
+
+            <button id="themeBtn" class="top-btn">
+                🌙 Dark
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- START SCREEN -->
+
+    <section id="menuScreen" class="screen">
+
+        <h2>Select Difficulty</h2>
+
+        <div class="difficulty-container">
+
+            <div class="difficulty-card easy" onclick="startGame('easy')">
+                <h3>😊 Easy</h3>
+                <p>3 Hints</p>
+                <p>-10 Score / Attempt</p>
+            </div>
+
+            <div class="difficulty-card medium" onclick="startGame('medium')">
+                <h3>😎 Medium</h3>
+                <p>2 Hints</p>
+                <p>-15 Score / Attempt</p>
+            </div>
+
+            <div class="difficulty-card hard" onclick="startGame('hard')">
+                <h3>🔥 Hard</h3>
+                <p>1 Hint</p>
+                <p>-20 Score / Attempt</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+
+    <section id="gameScreen" class="screen hidden">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Score</span>
+                <h3 id="scoreValue">120</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>Hints Left</span>
+                <h3 id="hintValue">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>Attempts</span>
+                <h3 id="attemptValue">0</h3>
+            </div>
+
+        </div>
+
+        <!-- SCORE BAR -->
+
+        <div class="progress-wrapper">
+
+            <div class="progress-label">
+                Score Meter
+            </div>
+
+            <div class="progress-bar">
+                <div id="scoreBar" class="progress-fill"></div>
+            </div>
+
+        </div>
+
+        <!-- INPUT -->
+
+        <div class="guess-section">
+
+            <input
+                type="number"
+                id="guessInput"
+                min="1"
+                max="100"
+                placeholder="Enter a number between 1 and 100"
+            >
+
+            <div class="button-group">
+
+                <button id="guessBtn" onclick="checkGuess()">
+                    Guess
+                </button>
+
+                <button id="hintBtn" onclick="getHint()">
+                    Get Hint
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MESSAGE AREA -->
+
+        <div id="messageBox" class="message-box">
+            Start guessing...
+        </div>
+
+        <!-- DYNAMIC FEEDBACK -->
+
+        <div id="feedbackBox" class="feedback-box">
+        </div>
+
+        <!-- HINT AREA -->
+
+        <div id="hintText" class="hint-box">
+        </div>
+
+    </section>
+
+    <!-- WIN SCREEN -->
+
+    <section id="winScreen" class="screen hidden result-screen">
+
+        <h2>🏆 Congratulations!</h2>
+
+        <p id="winNumber"></p>
+        <p id="winScore"></p>
+        <p id="winAttempts"></p>
+
+        <button onclick="resetGame()">
+            Play Again
+        </button>
+
+    </section>
+
+    <!-- LOSE SCREEN -->
+
+    <section id="loseScreen" class="screen hidden result-screen">
+
+        <h2>☠️ Score Exhausted</h2>
+
+        <p id="loseNumber"></p>
+        <p id="loseAttempts"></p>
+
+        <button onclick="resetGame()">
+            Try Again
+        </button>
+
+    </section>
+
+</div>
+
+<!-- RULES MODAL -->
+
+<div id="rulesModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <span id="closeRules" class="close-btn">
+            &times;
+        </span>
+
+        <h2>📜 Rules</h2>
+
+        <ul>
+
+            <li>
+                Guess a number between 1 and 100.
+            </li>
+
+            <li>
+                Easy:
+                3 hints,
+                score decreases by 10.
+            </li>
+
+            <li>
+                Medium:
+                2 hints,
+                score decreases by 15.
+            </li>
+
+            <li>
+                Hard:
+                1 hint,
+                score decreases by 20.
+            </li>
+
+            <li>
+                Hints reveal divisibility clues
+                using 2, 3, 5, 7 and 11.
+            </li>
+
+            <li>
+                Reach the number before
+                your score is exhausted.
+            </li>
+
+            <li>
+                Repeated low/high guesses
+                trigger smart feedback.
+            </li>
+
+            <li>
+                If you are within 5 of the number,
+                you'll get a "Very Close" warning.
+            </li>
+
+        </ul>
+
+        <button id="closeRulesBtn" class="modal-close-btn">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
